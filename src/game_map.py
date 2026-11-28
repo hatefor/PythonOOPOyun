@@ -18,10 +18,10 @@ class Map:
         return 0 <= pos.x < self.width and 0 <= pos.y < self.height
 
     def is_blocked(self, pos: Coordinate) -> bool:  # blocklanıyormu kontrol edicek
-
-        # obstacles listesi içinden verilen kordinatta obje varmı kontrol etsin, yoksa  false returnlesin
-
-        return True
+        for o in self.obstacles:
+            if o.position == pos:
+                return True
+        return False
 
     def try_move_player(
         self, dx: int, dy: int
@@ -30,16 +30,9 @@ class Map:
             dx, dy
         )  # Offset ile verilen gidilmek istenen pozisyon
 
-        if (
-            target.x >= self.width
-            or target.y >= self.height
-            or target.y < 0
-            or target.x < 0
-        ):
+        if  self.is_blocked(target) and not self.in_bounds(target):
             return False
-        for o in self.obstacles:
-            if o.position == target:
-                return False
+        
         print(f" Target position  : {target}")
         self.player.position = target
         return True  # engellemeyi siz ekliyeceksiniz
