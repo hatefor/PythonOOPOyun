@@ -1,24 +1,13 @@
 from abc import ABC, abstractmethod
-from Coordinate import Coordinate
-
+from coordinate import Coordinate
 
 
 class Entity(ABC):
-
-
-
-
-    def __init__(self, x, y):
-        self.position = Coordinate(x, y)
+    def __init__(self, position: Coordinate):
+        self.position = position
 
     @abstractmethod
-    def symbol(self) -> str: ...
-        
+    def get_symbol(self) -> str: ...
 
     def blocks_movement(self) -> bool:
         return False
-
-   
-    def update(self): ...
-        
-

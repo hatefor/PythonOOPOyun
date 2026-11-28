@@ -1,3 +1,12 @@
+from abc import ABC, abstractmethod
+
+class hayvan(ABC):
+
+    @abstractmethod
+    def ses_cikar(self): ...
+        
+
+
 class Dog: 
     wheel = 2 #staticdir, bütün class için aynıdır özel obje üzerinde değişimden dolayı ortaya çıkabilir.
     def __init__(self, name :str, age :int, breed :str):
@@ -8,26 +17,15 @@ class Dog:
 
     def bark(self):
         return f"{self.name} says woof"
-        
-        
-
-BuyukKopekl = Dog("Koru", 2, "Kangal")
-
-print(BuyukKopekl.bark())
-print(BuyukKopekl.wheel)
-
-print(BuyukKopekl._age) # özel attribute, sadece class içi erişilmelidir
 
 
-
-BuyukKopekl.wheel = 5
-print(BuyukKopekl.wheel)
-print(Dog.wheel)
-
-class SmallDog(Dog): #İnheritance, büyük köpek sınıfından getirilmiştir
+class SmallDog(Dog, hayvan): #Inheritance, büyük köpek sınıfından getirilmiştir
     def __init__(self, name :str, age :int, breed :str, size :str):
         super().__init__(name, age, breed)
         self.size = size
+
+    def ses_cikar(self):
+        return f"{self.name} says yip"
     
     #Overriding
     def bark(self):
@@ -36,4 +34,15 @@ class SmallDog(Dog): #İnheritance, büyük köpek sınıfından getirilmiştir
 
 
 
+#Modüller için var sadece çalıştırıldığında çalışır, import edildiğinde çalışmaz.
 
+BuyukKopekl = Dog("Koru", 2, "Kangal")
+
+print(BuyukKopekl.bark())
+print(BuyukKopekl.wheel)
+
+print(BuyukKopekl._age) # özel attribute, sadece class içi erişilmelidir
+
+BuyukKopekl.wheel = 5
+print(BuyukKopekl.wheel)
+print(Dog.wheel)
