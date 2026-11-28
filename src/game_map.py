@@ -30,11 +30,9 @@ class Map:
             dx, dy
         )  # Offset ile verilen gidilmek istenen pozisyon
 
-        if  self.is_blocked(target) and not self.in_bounds(target):
+        if  self.is_blocked(target) or not self.in_bounds(target):
             return False
-        
-        print(f" Target position  : {target}")
-        self.player.position = target
+        self.player.move(target=target)
         return True  # engellemeyi siz ekliyeceksiniz
 
     def render(self) -> str:  # renderlama, haritayı ve içindeki objeleri ekrana basar.

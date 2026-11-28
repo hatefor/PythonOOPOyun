@@ -8,5 +8,5 @@ class Player(Entity):
 
     def get_symbol(self):
         return "."
-    def move(self):
-        return "."
+    def move(self,target):
+        self.position = target
