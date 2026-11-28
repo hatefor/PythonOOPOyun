@@ -14,6 +14,10 @@ class Dog:
         self._age = age # özel attribute, sadece class içi erişilmelidir
         self.breed = breed
 
+    @property
+    def age(self):
+        return self._age
+
 
     def bark(self):
         return f"{self.name} says woof"
