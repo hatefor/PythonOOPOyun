@@ -17,6 +17,9 @@ class Dog:
     @property
     def age(self):
         return self._age
+    @staticmethod
+    def get_wheel():
+        return Dog.wheel
 
 
     def bark(self):
