@@ -16,7 +16,7 @@ class Map:
 
     def is_blocked(self, pos: Coordinate) -> bool: #blocklanıyormu kontrol edicek
 
-        # obstacles listesi içinden verilen kordinatta obje varmı kontrol etsin, varsa  false returnlesin
+        # obstacles listesi içinden verilen kordinatta obje varmı kontrol etsin, yoksa  false returnlesin
         
         return True
 
