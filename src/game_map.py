@@ -9,20 +9,21 @@ class Map:
         self.width = width
         self.height = height
         self.player = player
-        self.obstacles = obstacles
+        self.obstacles = obstacles #obstacle listesi
 
     def in_bounds(self, pos: Coordinate) -> bool: # harita içersindemi kontrol ediyor
         return 0 <= pos.x < self.width and 0 <= pos.y < self.height
 
-    def is_blocked(self, pos: Coordinate) -> bool: #blocklanıyormu kontrol ediyor
-        return any(o.position == pos and o.blocks_movement() for o in self.obstacles)
+    def is_blocked(self, pos: Coordinate) -> bool: #blocklanıyormu kontrol edicek
 
-    def try_move_player(self, dx: int, dy: int) -> bool: #Oyuncuyu oluştur, hareket etme kontrolü
-        target = self.player.position.offset(dx, dy)
-        if not self.in_bounds(target) or self.is_blocked(target):
-            return False          
-        self.player.move_to(target)
+        # obstacles listesi içinden verilen kordinatta obje varmı kontrol etsin, varsa  false returnlesin
+        
         return True
+
+    def try_move_player(self, dx: int, dy: int) -> bool: #Oyuncuyu, hareket etme kontrolü
+        target = self.player.position.offset(dx, dy) #Offset ile verilen gidilmek istenen pozisyon
+            
+        return True  #engellemeyi siz ekliyeceksiniz
 
     def render(self) -> str: #renderlama, haritayı ve içindeki objeleri ekrana basar.
         grid = [[self.EMPTY] * self.width for _ in range(self.height)]
