@@ -2,30 +2,40 @@ from coordinate import Coordinate
 from player import Player
 from obstacle import Obstacle
 
+
 class Map:
     EMPTY = "0"
 
-    def __init__(self, width: int, height: int, player: Player, obstacles: list[Obstacle]):
+    def __init__(
+        self, width: int, height: int, player: Player, obstacles: list[Obstacle]
+    ):
         self.width = width
         self.height = height
         self.player = player
-        self.obstacles = obstacles #obstacle listesi
+        self.obstacles = obstacles  # obstacle listesi
 
-    def in_bounds(self, pos: Coordinate) -> bool: # harita içersindemi kontrol ediyor
+    def in_bounds(self, pos: Coordinate) -> bool:  # harita içersindemi kontrol ediyor
         return 0 <= pos.x < self.width and 0 <= pos.y < self.height
 
-    def is_blocked(self, pos: Coordinate) -> bool: #blocklanıyormu kontrol edicek
+    def is_blocked(self, pos: Coordinate) -> bool:  # blocklanıyormu kontrol edicek
+        for o in self.obstacles:
+            if o.position == pos:
+                return True
+        return False
 
-        # obstacles listesi içinden verilen kordinatta obje varmı kontrol etsin, yoksa  false returnlesin
-        
-        return True
+    def try_move_player(
+        self, dx: int, dy: int
+    ) -> bool:  # Oyuncuyu, hareket etme kontrolü
+        target = self.player.position.offset(
+            dx, dy
+        )  # Offset ile verilen gidilmek istenen pozisyon
 
-    def try_move_player(self, dx: int, dy: int) -> bool: #Oyuncuyu, hareket etme kontrolü
-        target = self.player.position.offset(dx, dy) #Offset ile verilen gidilmek istenen pozisyon
-            
-        return True  #engellemeyi siz ekliyeceksiniz
+        if  self.is_blocked(target) or not self.in_bounds(target):
+            return False
+        self.player.move(target=target)
+        return True  # engellemeyi siz ekliyeceksiniz
 
-    def render(self) -> str: #renderlama, haritayı ve içindeki objeleri ekrana basar.
+    def render(self) -> str:  # renderlama, haritayı ve içindeki objeleri ekrana basar.
         grid = [[self.EMPTY] * self.width for _ in range(self.height)]
         for o in self.obstacles:
             grid[o.position.y][o.position.x] = o.get_symbol()
