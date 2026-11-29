@@ -15,15 +15,17 @@ class Map:
         return 0 <= pos.x < self.width and 0 <= pos.y < self.height
 
     def is_blocked(self, pos: Coordinate) -> bool: #blocklanıyormu kontrol edicek
-
-        # obstacles listesi içinden verilen kordinatta obje varmı kontrol etsin, yoksa  false returnlesin
-        
-        return True
+        for obstacle in self.obstacles:
+            if obstacle.position == pos and obstacle.blocks_movement():
+                return True
+        return False
 
     def try_move_player(self, dx: int, dy: int) -> bool: #Oyuncuyu, hareket etme kontrolü
-        target = self.player.position.offset(dx, dy) #Offset ile verilen gidilmek istenen pozisyon
-            
-        return True  #engellemeyi siz ekliyeceksiniz
+        target = self.player.position.offset(dx, dy) #Offset ile verilen gidilmek istenen pozisyon                           
+        if self.in_bounds(target) == True and self.is_blocked(target) == False:
+            self.player.move(target)
+            return True
+        return False
 
     def render(self) -> str: #renderlama, haritayı ve içindeki objeleri ekrana basar.
         grid = [[self.EMPTY] * self.width for _ in range(self.height)]
