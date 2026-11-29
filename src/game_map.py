@@ -24,7 +24,8 @@ class Map:
         target = self.player.position.offset(dx, dy) #Offset ile verilen gidilmek istenen pozisyon                           
         if self.in_bounds(target) == True and self.is_blocked(target) == False:
             self.player.move(target)
-        return True
+            return True
+        return False
 
     def render(self) -> str: #renderlama, haritayı ve içindeki objeleri ekrana basar.
         grid = [[self.EMPTY] * self.width for _ in range(self.height)]
